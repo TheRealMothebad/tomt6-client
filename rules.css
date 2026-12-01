@@ -1,0 +1,118 @@
+/* The rules summary (rules.js). Shown inline in a panel on the server browser, and over the
+   page in a sheet on the waiting room and the table. Colours come from table.css. */
+
+.rules { font-size: 0.92rem; line-height: 1.45; }
+
+.rules h3 {
+  margin: 14px 0 6px;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+}
+.rules h3:first-child { margin-top: 0; }
+
+.rules p { margin: 0 0 6px; }
+.rules-lead { color: var(--ink-dim); }
+.rules-note { margin-top: 8px; color: var(--ink-dim); font-size: 0.85rem; }
+
+.rules ul { margin: 0; padding-left: 1.1em; }
+.rules li { margin-bottom: 5px; }
+.rules strong { font-weight: 800; }
+
+/* a row per card type: the card itself, then what it does */
+.rules-cards {
+  list-style: none;
+  padding: 0;
+  --w: 46px;
+}
+.rules-cards li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.rules-art {
+  flex: none;
+  display: flex;
+  gap: 4px;
+  /* always as wide as two cards, so the text lines up down the list */
+  width: calc(var(--w) * 2 + 4px);
+}
+
+.rules-copy { min-width: 0; }
+.rules-copy strong { display: block; }
+.rules-copy span { color: var(--ink-dim); }
+
+/* ---------- the overlay (waiting room and table) ---------- */
+
+#rules-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 65;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(14, 15, 17, 0.72);
+  padding: 16px;
+  animation: rules-fade 0.2s ease;
+}
+
+@keyframes rules-fade { from { opacity: 0; } }
+
+.rules-sheet {
+  background: #2a2c30;
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  padding: 16px 20px 20px;
+  width: min(100%, 460px);
+  max-height: 100%;
+  overflow-y: auto;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55);
+}
+
+.rules-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.rules-head h2 { margin: 0; font-size: 1.25rem; }
+
+.rules-close {
+  flex: none;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  width: 32px;
+  height: 32px;
+  font-size: 1rem;
+  line-height: 1;
+}
+.rules-close:hover { background: rgba(255, 255, 255, 0.16); }
+
+/* the button that opens it, in the waiting room */
+#lobby-screen .rules-button {
+  margin-top: 10px;
+  width: 100%;
+  padding: 10px;
+  font-size: 1rem;
+  font-weight: 700;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.08);
+}
+#lobby-screen .rules-button:hover { background: rgba(255, 255, 255, 0.16); }
+
+@media (prefers-reduced-motion: reduce) {
+  #rules-overlay { animation: none; }
+}
+
+/* the "?" in the table's topbar */
+#rules-chip {
+  min-width: 2em;
+  font-weight: 800;
+  text-align: center;
+}

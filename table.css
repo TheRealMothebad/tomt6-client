@@ -132,7 +132,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   flex: none;
 }
 
-#round-chip, #log-button {
+#round-chip, #log-button, #rules-chip {
   flex: none;
   background: var(--panel);
   border: 1px solid var(--line);
@@ -728,7 +728,7 @@ body.my-turn #last-action { color: rgba(43, 36, 16, 0.75); }
   #opponents .area:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .area { padding: 5px 6px 6px; }
   .hand { margin: 4px 0; }
-  #round-chip, #log-button { padding: 6px 9px; }
+  #round-chip, #log-button, #rules-chip { padding: 6px 9px; }
   #round-chip { border-radius: 10px; }
   #tray, #controls, #piles { gap: 6px; }
   #controls button { min-height: 60px; }

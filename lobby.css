@@ -225,9 +225,50 @@ body { overflow: auto; }
   font-weight: 700;
 }
 
-.practice { margin: 0; text-align: center; font-size: 0.9rem; }
-.practice a { color: var(--ink-dim); }
-.practice a:hover { color: var(--ink); }
+.practice { margin: 0; text-align: center; }
+.practice .btn { display: inline-block; text-decoration: none; }
+
+/* ---------- the rules, collapsed ---------- */
+
+/* the panel's own padding moves onto the summary and the rules body, so when it is closed the
+   whole box people see is the hit target rather than just the row of text */
+#rules-panel { padding: 0; }
+#rules-panel > [data-rules] { padding: 0 14px 14px; }
+
+/* the chevron turns when it opens. 12px radius is the panel's 14px less its 2px border, so a
+   hovered summary follows the corners exactly */
+#rules-panel > summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 12px 14px;
+  margin-bottom: 0;
+  border-radius: 12px 12px 0 0;
+}
+#rules-panel:not([open]) > summary { border-radius: 12px; }
+#rules-panel > summary:hover { background: rgba(255, 255, 255, 0.06); }
+#rules-panel > summary::-webkit-details-marker { display: none; }
+#rules-panel > summary::after {
+  content: "";
+  flex: none;
+  align-self: center;
+  width: 7px;
+  height: 7px;
+  margin-right: 3px;
+  border-right: 2px solid var(--ink-dim);
+  border-bottom: 2px solid var(--ink-dim);
+  /* pointing down when closed, up when open. the box is square either way, so only the
+     tip moves and the head does not shift */
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform 0.2s ease;
+}
+#rules-panel[open] > summary::after { transform: translateY(1px) rotate(-135deg); }
+#rules-panel > summary:hover h2,
+#rules-panel > summary:focus-visible h2 { color: var(--ink); }
+#rules-panel > summary:hover::after,
+#rules-panel > summary:focus-visible::after {
+  border-right-color: var(--ink);
+  border-bottom-color: var(--ink);
+}
 
 @media (max-width: 420px) {
   .create-row { flex-direction: column; }
@@ -236,4 +277,5 @@ body { overflow: auto; }
 @media (prefers-reduced-motion: reduce) {
   #name-card, .lobby-row { animation: none; }
   #browser, #game-title, #name-label, #name-submit { transition: none; }
+  #rules-panel > summary::after { transition: none; }
 }
